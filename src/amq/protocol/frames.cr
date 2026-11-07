@@ -446,6 +446,17 @@ module AMQ
             super(bytesize.to_u32)
           end
 
+          # Leaves out the response, which holds the password
+          def inspect(io : IO) : Nil
+            io << self.class << "(@channel=" << @channel << ", @bytesize=" << @bytesize << ", @client_properties="
+            @client_properties.inspect(io)
+            io << ", @mechanism="
+            @mechanism.inspect(io)
+            io << ", @response=[FILTERED], @locale="
+            @locale.inspect(io)
+            io << ")"
+          end
+
           def to_io(io, format)
             wrap(io, format) do
               io.write_bytes @client_properties, format
@@ -694,6 +705,13 @@ module AMQ
                          short_string_size(@reason)  # reason ShortString
             end
             super(bytesize.to_u32)
+          end
+
+          # Leaves out the secret
+          def inspect(io : IO) : Nil
+            io << self.class << "(@channel=" << @channel << ", @bytesize=" << @bytesize << ", @secret=[FILTERED], @reason="
+            @reason.inspect(io)
+            io << ")"
           end
 
           def to_io(io, format)

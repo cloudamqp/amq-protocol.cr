@@ -71,3 +71,17 @@ describe AMQ::Protocol::Frame::Heartbeat do
     frame.channel.should eq 5
   end
 end
+
+describe AMQ::Protocol::Frame::Connection::StartOk do
+  it "inspects without the response, which holds the password" do
+    frame = AMQ::Protocol::Frame::Connection::StartOk.new(AMQ::Protocol::Table.new, "PLAIN", "\u0000guest\u0000hunter2", "en_US")
+    frame.inspect.should eq %(AMQ::Protocol::Frame::Connection::StartOk(@channel=0, @bytesize=38, @client_properties=AMQ::Protocol::Table(), @mechanism="PLAIN", @response=[FILTERED], @locale="en_US"))
+  end
+end
+
+describe AMQ::Protocol::Frame::Connection::UpdateSecret do
+  it "inspects without the secret" do
+    frame = AMQ::Protocol::Frame::Connection::UpdateSecret.new("eyJtoken", "refresh")
+    frame.inspect.should eq %(AMQ::Protocol::Frame::Connection::UpdateSecret(@channel=0, @bytesize=24, @secret=[FILTERED], @reason="refresh"))
+  end
+end
