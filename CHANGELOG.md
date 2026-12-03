@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `Frame::Body#inspect` and `Frame::BytesBody#inspect` leave out the body. Printing the body IO also made the compiler generate an `inspect` for every IO type in the program
+- `Frame::Body#inspect` and `Frame::BytesBody#inspect` leave out the body. Printing the body IO also made the compiler generate an `inspect` for every IO type in the program [#50](https://github.com/cloudamqp/amq-protocol.cr/pull/50)
 
 ### Deprecated
 
