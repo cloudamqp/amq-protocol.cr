@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Non-`?` getters for boolean frame fields, e.g. `Queue::Declare#durable`; use the `?` variants instead [#40](https://github.com/cloudamqp/amq-protocol.cr/pull/40)
 
+### Fixed
+
+- `Connection::StartOk#inspect` and `Connection::UpdateSecret#inspect` leave out the response and the secret, so logging these frames no longer reveals the client's password or token [#49](https://github.com/cloudamqp/amq-protocol.cr/pull/49)
+
 ## [1.3.2] - 2026-10-28
 
 ### Changed
