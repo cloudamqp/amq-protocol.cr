@@ -120,6 +120,14 @@ describe AMQ::Protocol::Table do
     end
   end
 
+  describe "#to_s" do
+    it "prints the fields like a Hash, nested tables included" do
+      inner = AMQ::Protocol::Table.new({"count" => 1_i64, "reason" => "expired"})
+      tbl = AMQ::Protocol::Table.new({"x-max-length" => 10, "x-death" => [inner] of AMQ::Protocol::Field, "nested" => inner})
+      tbl.to_s.should eq %({"x-max-length" => 10, "x-death" => [{"count" => 1, "reason" => "expired"}], "nested" => {"count" => 1, "reason" => "expired"}})
+    end
+  end
+
   it "can be empty" do
     t1 = AMQ::Protocol::Table.new(nil)
     t1.should be_empty
