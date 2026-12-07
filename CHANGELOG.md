@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Body#inspect` and `BytesBody#inspect` leave out the body. Logging a body frame no longer prints message data, and a program that inspects frames no longer generates `inspect` for every IO type, about 165 KB of machine code in LavinMQ
 - `Connection::StartOk#inspect` and `Connection::UpdateSecret#inspect` leave out the response and the secret, so logging these frames no longer reveals the client's password or token [#49](https://github.com/cloudamqp/amq-protocol.cr/pull/49)
 
 ## [1.3.2] - 2026-10-28

@@ -176,6 +176,12 @@ module AMQ
           super(channel, @body_size)
         end
 
+        # Leaves out the body: the generated inspect would print the IO, and with it
+        # generate inspect for every IO type in the program
+        def inspect(io : IO) : Nil
+          io << self.class << "(@channel=" << @channel << ", @bytesize=" << @bytesize << ", @body_size=" << @body_size << ")"
+        end
+
         def to_io(io, format)
           wrap(io, format) do
             copied = IO.copy(@body, io, @body_size)
@@ -197,6 +203,11 @@ module AMQ
 
         def initialize(channel : UInt16, @body_size : UInt32, @body : Bytes)
           super(channel, @body_size)
+        end
+
+        # Leaves out the body, which can be large and is message data
+        def inspect(io : IO) : Nil
+          io << self.class << "(@channel=" << @channel << ", @bytesize=" << @bytesize << ", @body_size=" << @body_size << ")"
         end
 
         def to_io(io, format)

@@ -85,3 +85,17 @@ describe AMQ::Protocol::Frame::Connection::UpdateSecret do
     frame.inspect.should eq %(AMQ::Protocol::Frame::Connection::UpdateSecret(@channel=0, @bytesize=24, @secret=[FILTERED], @reason="refresh"))
   end
 end
+
+describe AMQ::Protocol::Frame::Body do
+  it "inspects without the body" do
+    frame = AMQ::Protocol::Frame::Body.new(1_u16, 5_u32, IO::Memory.new("hello"))
+    frame.inspect.should eq "AMQ::Protocol::Frame::Body(@channel=1, @bytesize=5, @body_size=5)"
+  end
+end
+
+describe AMQ::Protocol::Frame::BytesBody do
+  it "inspects without the body" do
+    frame = AMQ::Protocol::Frame::BytesBody.new(1_u16, 5_u32, "hello".to_slice)
+    frame.inspect.should eq "AMQ::Protocol::Frame::BytesBody(@channel=1, @bytesize=5, @body_size=5)"
+  end
+end
