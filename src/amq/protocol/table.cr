@@ -260,6 +260,11 @@ module AMQ
         end
       end
 
+      # Prints the fields like a `Hash(String, Field)`, nested tables included
+      def to_s(io : IO) : Nil
+        to_h.to_s(io)
+      end
+
       def inspect(io)
         io << {{ @type.name.id.stringify }} << '('
         first = true
