@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Publish, content header and small body frames are encoded with fewer IO calls: a 16 byte publish encodes about a third faster [#48](https://github.com/cloudamqp/amq-protocol.cr/pull/48)
+- A publish with an exchange or routing key longer than 255 bytes raises before anything is written, instead of after a partial frame [#48](https://github.com/cloudamqp/amq-protocol.cr/pull/48)
 - `Frame::Body#inspect` and `Frame::BytesBody#inspect` leave out the body. Printing the body IO also made the compiler generate an `inspect` for every IO type in the program [#50](https://github.com/cloudamqp/amq-protocol.cr/pull/50)
 
 ### Deprecated
