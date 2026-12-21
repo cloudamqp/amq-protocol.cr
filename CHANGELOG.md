@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Short strings decoded from a `Stream`, `ShortString.from_bytes` and `Properties.from_bytes` are taken from a shared cache when the same bytes were decoded recently, instead of allocating a new `String` each time. Message ids and correlation ids are never cached. Pass `short_string_cache: nil` to `Stream.new`, or `cache: nil` to `ShortString.from_io` and `ShortString.from_bytes`, to allocate every string as before
+
 ## [1.4.0] - 2026-12-08
 
 ### Added

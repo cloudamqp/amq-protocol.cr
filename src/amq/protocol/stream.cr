@@ -12,10 +12,14 @@ module AMQ
       @frame_remaining = 0_u32
       @format : IO::ByteFormat
 
+      # Decodes the short strings of frames, nil to allocate each one
+      getter short_string_cache : ShortString::Cache?
+
       # Construct a new Stream wrapping the given `io`
       # `frame_max` applies to payload size only,
       # excluding the 8-byte frame envelope (7-byte header + 1-byte end marker)
-      def initialize(@io : IO, @frame_max = 8192_u32, @format = IO::ByteFormat::NetworkEndian)
+      def initialize(@io : IO, @frame_max = 8192_u32, @format = IO::ByteFormat::NetworkEndian,
+                     *, @short_string_cache : ShortString::Cache? = ShortString::Cache.global)
       end
 
       protected def assert_within_frame(size : Int) : Nil
