@@ -75,8 +75,9 @@ module AMQ
         if flags & FLAG_PRIORITY > 0
           priority = bytes[pos]; pos += 1
         end
+        # Unique per message: caching the ids would only evict other strings
         if flags & FLAG_CORRELATION_ID > 0
-          correlation_id = ShortString.from_bytes(bytes + pos, format); pos += 1 + correlation_id.bytesize
+          correlation_id = ShortString.from_bytes(bytes + pos, format, cache: nil); pos += 1 + correlation_id.bytesize
         end
         if flags & FLAG_REPLY_TO > 0
           reply_to = ShortString.from_bytes(bytes + pos, format); pos += 1 + reply_to.bytesize
@@ -85,7 +86,7 @@ module AMQ
           expiration = ShortString.from_bytes(bytes + pos, format); pos += 1 + expiration.bytesize
         end
         if flags & FLAG_MESSAGE_ID > 0
-          message_id = ShortString.from_bytes(bytes + pos, format); pos += 1 + message_id.bytesize
+          message_id = ShortString.from_bytes(bytes + pos, format, cache: nil); pos += 1 + message_id.bytesize
         end
         if flags & FLAG_TIMESTAMP > 0
           timestamp_raw = format.decode(Int64, bytes[pos, 8]); pos += 8
@@ -115,10 +116,11 @@ module AMQ
         headers = Table.from_io(io, format) if flags & FLAG_HEADERS > 0
         delivery_mode = io.read_byte if flags & FLAG_DELIVERY_MODE > 0
         priority = io.read_byte if flags & FLAG_PRIORITY > 0
-        correlation_id = ShortString.from_io(io, format) if flags & FLAG_CORRELATION_ID > 0
+        # Unique per message: caching the ids would only evict other strings
+        correlation_id = ShortString.from_io(io, format, cache: nil) if flags & FLAG_CORRELATION_ID > 0
         reply_to = ShortString.from_io(io, format) if flags & FLAG_REPLY_TO > 0
         expiration = ShortString.from_io(io, format) if flags & FLAG_EXPIRATION > 0
-        message_id = ShortString.from_io(io, format) if flags & FLAG_MESSAGE_ID > 0
+        message_id = ShortString.from_io(io, format, cache: nil) if flags & FLAG_MESSAGE_ID > 0
         timestamp_raw = Int64.from_io(io, format) if flags & FLAG_TIMESTAMP > 0
         type = ShortString.from_io(io, format) if flags & FLAG_TYPE > 0
         user_id = ShortString.from_io(io, format) if flags & FLAG_USER_ID > 0
